@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    background: #0a0810;
+    background-image:
+      radial-gradient(circle at 12% 0%, rgba(124, 58, 237, 0.16), transparent 38%),
+      radial-gradient(circle at 88% 8%, rgba(244, 114, 182, 0.10), transparent 34%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  ::selection { background: rgba(139, 92, 246, .45); color: #fff; }
+  ::-webkit-scrollbar { width: 9px; height: 9px; }
+  ::-webkit-scrollbar-track { background: #0a0810; }
+  ::-webkit-scrollbar-thumb { background: #33264a; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: #5b3f8a; }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/[0.045] backdrop-blur-xl border border-white/10;
+  }
+  .glass-strong {
+    @apply bg-[#171124]/90 backdrop-blur-xl border border-white/10;
+  }
+  .panel {
+    @apply rounded-2xl border border-white/10 bg-[#14101f]/80 shadow-card;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 font-semibold text-white transition-all duration-200;
+    background: linear-gradient(135deg, #7c3aed 0%, #a855f7 55%, #ec4899 100%);
+    box-shadow: 0 8px 26px rgba(139, 92, 246, .32);
+  }
+  .btn-primary:hover { @apply -translate-y-0.5; box-shadow: 0 12px 34px rgba(139, 92, 246, .45); }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-5 py-2.5 font-medium text-zinc-200 transition-all hover:border-violet-400/50 hover:bg-white/[0.09] hover:text-white;
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 font-semibold text-[#1a1020] transition-all hover:-translate-y-0.5;
+    background: linear-gradient(135deg, #f6dfae, #e6b86a);
+  }
+  .input {
+    @apply w-full rounded-xl border border-white/10 bg-white/[0.05] px-4 py-2.5 text-sm text-white placeholder-zinc-500 outline-none transition focus:border-violet-400/70 focus:ring-2 focus:ring-violet-500/20;
+  }
+  .label { @apply mb-1.5 block text-xs font-medium uppercase tracking-wider text-zinc-400; }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-wide;
+  }
+  .section-title {
+    @apply font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-white;
+  }
+  .muted { @apply text-zinc-400; }
+  .card-hover { @apply transition-all duration-300 hover:-translate-y-1 hover:border-violet-400/40; }
+}
+
+/* Cinematic gradient text */
+.text-gradient {
+  background: linear-gradient(110deg, #fff 10%, #e9d5ff 42%, #f0c987 72%, #f9a8d4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Poetry serif presentation */
+.poem-text {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  line-height: 2.05;
+  letter-spacing: 0.012em;
+}
+.poem-word {
+  cursor: pointer;
+  border-radius: 5px;
+  padding: 0 2px;
+  transition: background .15s, color .15s;
+}
+.poem-word:hover { background: rgba(240, 201, 135, .22); color: #f6dfae; }
+.poem-word.active { background: rgba(139, 92, 246, .35); color: #fff; box-shadow: 0 0 0 1px rgba(196,181,253,.5); }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: .55; transform: scale(1); }
+  50% { opacity: .95; transform: scale(1.08); }
+}
+.orb { animation: pulseGlow 8s ease-in-out infinite; }
+
+/* Multilingual poetry typography */
+.font-devanagari { font-family: 'Noto Serif Devanagari', 'Cormorant Garamond', Georgia, serif; }
+.font-urdu { font-family: 'Noto Nastaliq Urdu', 'Cormorant Garamond', serif; line-height: 2.5; }
+.poem-sepia { background: #f7efe0; color: #2b2118; }
+.poem-sepia .poem-word:hover { background: rgba(180, 120, 40, .18); color: #7c3aed; }
+.poem-sepia .poem-word.active { background: rgba(124, 58, 237, .22); color: #4c1d95; box-shadow: 0 0 0 1px rgba(124,58,237,.4); }
+.poem-focus { background: radial-gradient(circle at 50% 30%, rgba(124,58,237,.10), transparent 55%), #08060d; }
+
+/* Range slider */
+input[type='range'] { accent-color: #a855f7; }
+
+/* Blurred premium preview */
+.paywall-blur { filter: blur(5px); user-select: none; pointer-events: none; opacity: .55; }
+
+/* Cinematic image fade */
+.art-cover { transition: transform .6s cubic-bezier(.2,.8,.2,1), filter .3s ease; }
+.group:hover .art-cover { transform: scale(1.06); }
+
+/* Toast animation */
+@keyframes slideInRight { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
+.animate-toast { animation: slideInRight .28s ease both; }
+

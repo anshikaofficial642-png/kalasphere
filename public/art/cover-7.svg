@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#12221f"/><stop offset="55%" stop-color="#2dd4bf" stop-opacity=".55"/><stop offset="100%" stop-color="#0a0810"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0%" stop-color="#f6dfae" stop-opacity=".95"/><stop offset="100%" stop-color="#f6dfae" stop-opacity="0"/></radialGradient>
+    <radialGradient id="orb"><stop offset="0%" stop-color="#fff" stop-opacity=".2"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="960" height="600" fill="url(#bg)"/>
+  <circle cx="150" cy="120" r="260" fill="url(#orb)"/>
+  <g opacity=".45"><rect x="180" y="90" width="600" height="420" rx="210" fill="none" stroke="#fff" stroke-opacity=".35"/><ellipse cx="480" cy="300" rx="110" ry="210" fill="url(#glow)"/></g>
+  <rect x="0" y="360" width="960" height="240" fill="url(#bg)" opacity=".55"/>
+  <text x="64" y="504" fill="#ffffff" font-family="Georgia, serif" font-size="48" font-weight="600" opacity=".96">Kabir</text>
+  <text x="64" y="552" fill="#f6dfae" font-family="Segoe UI, sans-serif" font-size="20" letter-spacing="4" opacity=".9">DANCE</text>
+  <text x="896" y="64" text-anchor="end" fill="#f6dfae" font-family="Segoe UI, sans-serif" font-size="16" letter-spacing="3" opacity=".8">KALASPHERE CREATOR</text>
+</svg>
